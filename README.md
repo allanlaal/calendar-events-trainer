@@ -8,7 +8,34 @@ and acknowledges them.
 
 Python standard library only, SQLite storage, Caddy in front for HTTPS.
 
-## Deploy (Proxmox VE 9)
+## One-shot installer (Proxmox VE 9 host)
+
+Clone this repo on the PVE host and run, as root:
+
+```sh
+./pve-install.sh train.example.ee
+```
+
+That downloads the Debian 13 template if needed, creates and starts an
+unprivileged LXC (next free CTID, 1 vCPU / 512 MB / 4 GB, DHCP on
+`vmbr0`, start-on-boot), copies the endpoint in, and runs `install.sh`
+inside it. It prints the container IP and a generated root password
+(once). DNS and the 80/443 port-forward to the container are still
+yours to set up; then verify with `curl https://train.example.ee/healthz`.
+
+Overrides are environment variables — static IP example:
+
+```sh
+CTID=210 IP=192.168.1.50/24 GW=192.168.1.1 STORAGE=local-lvm \
+  SSH_KEY_FILE=~/.ssh/id_ed25519.pub ./pve-install.sh train.example.ee
+```
+
+Also supported: `CT_HOSTNAME`, `TEMPLATE_STORAGE`, `BRIDGE`,
+`NAMESERVER`, `CORES`/`MEMORY`/`SWAP`/`DISK`, `ROOT_PASSWORD`, and
+`DRY_RUN=1` to print the `pct` commands without running them.
+`./pve-install.sh --help` lists them all.
+
+## Deploy manually (Proxmox VE 9)
 
 1. Create an **unprivileged Debian 13 (trixie) LXC**: 1 vCPU, 512 MB RAM,
    4 GB disk, nesting off, static IP or DHCP reservation.
