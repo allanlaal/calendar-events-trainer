@@ -41,7 +41,7 @@ BRIDGE="${BRIDGE:-vmbr0}"
 IP="${IP:-dhcp}"
 CORES="${CORES:-1}"; MEMORY="${MEMORY:-512}"; SWAP="${SWAP:-512}"; DISK="${DISK:-4}"
 SRC_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-REPO_RAW="${REPO_RAW:-https://raw.githubusercontent.com/allanlaal/calendar-events-trainer/main}"
+REPO_RAW="${REPO_RAW:-https://raw.githubusercontent.com/allanlaal/calendar-events-trainer/master}"
 
 run() {
     if [ "${DRY_RUN:-0}" = "1" ]; then printf '+ %s\n' "$*"; else "$@"; fi
